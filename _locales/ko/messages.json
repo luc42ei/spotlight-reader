@@ -423,5 +423,11 @@
   },
   "bar_expand": {
     "message": "재생 컨트롤 표시"
+  },
+  "bar_slower": {
+    "message": "느리게"
+  },
+  "bar_faster": {
+    "message": "빠르게"
   }
 }

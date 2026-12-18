@@ -423,5 +423,11 @@
   },
   "bar_expand": {
     "message": "प्लेबैक नियंत्रण दिखाएँ"
+  },
+  "bar_slower": {
+    "message": "धीमा"
+  },
+  "bar_faster": {
+    "message": "तेज़"
   }
 }

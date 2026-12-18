@@ -65,3 +65,7 @@ Two measurement caveats:
   coordinates) decreasing while the chunk index advances.
 - `NO-AMBER` is often just the 300 ms overlay poll not having run yet. Below
   ~800 ms per chunk (`--wait`) the miss count is noise, not a bug.
+
+## bar_probe — in-page control bar
+
+`python3 tools/hltest/bar_probe.py [--width 360]` injects `rxjs`, `defaults.js`, `control-bar.js` into a blank page with a stubbed extension API and reports bar width/margins, minimized width, speed display, `+`/`−` messages, live updates and listener leaks (K1–K8 of `tools/issues/24-control-bar-speed.md`).

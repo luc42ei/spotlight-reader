@@ -423,5 +423,11 @@
   },
   "bar_expand": {
     "message": "Hiện điều khiển phát"
+  },
+  "bar_slower": {
+    "message": "Chậm hơn"
+  },
+  "bar_faster": {
+    "message": "Nhanh hơn"
   }
 }

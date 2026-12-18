@@ -184,8 +184,7 @@ async function updateButtons() {
   // Update speed display
   const rateKey = "rate" + (settings.voiceName || "")
   brapi.storage.local.get(rateKey).then(function(s) {
-    const rate = s[rateKey] || defaults.rate
-    $("#speed-display").text(rate.toFixed(2).replace(/\.?0+$/, "") + "×")
+    $("#speed-display").text(formatRate(s[rateKey]))
   })
 }
 
@@ -323,15 +322,7 @@ function onSeek(n) {
 }
 
 function changeSpeed(delta) {
-  getSettings(["voiceName"])
-    .then(function(settings) {
-      const key = "rate" + (settings.voiceName || "")
-      return brapi.storage.local.get(key).then(function(s) {
-        const current = s[key] || defaults.rate
-        const next = Math.round((current + delta) * 1000) / 1000
-        return updateSettings({[key]: Math.min(10, Math.max(0.1, next))})
-      })
-    })
+  return bgPageInvoke("adjustRate", [delta])
     .catch(handleError)
 }
 

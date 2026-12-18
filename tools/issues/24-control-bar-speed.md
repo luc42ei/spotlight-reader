@@ -1,7 +1,7 @@
 # Issue #24 – In-page control bar: speed control
 
 **Issue:** luc42ei/spotlight-reader#24 · **Upstream:** inspiriert von ken107/read-aloud#543 (deren sofortiges `playbackRate` nicht Teil) · **Erstellt:** 2026-12-18
-**Status:** Go · **Branch:** `feat/24-control-bar-speed`
+**Status:** umgesetzt · **Branch:** `feat/24-control-bar-speed`
 **Umsetzung mit:** Sonnet – Schritte, Stellen und Prüfungen eindeutig; Harness zeigt Fehler, Gerätetest ist reines Abhaken
 
 # Teil A: Spec (Was/Warum)
@@ -80,8 +80,8 @@ Neues Harness `tools/hltest/bar_probe.py` (Playwright, Firefox headless): lädt 
 | KPI | Methode | Baseline | Ziel |
 | --- | --- | --- | --- |
 | K1 Bar-Breite Desktop (1280 px) | bar_probe | 223 px | ≤ 380 px |
-| K2 Bar-Breite / Rand bei 360 px Viewport | bar_probe `--width 360` | 223 px / Rand 68 px | Rand ≥ 8 px je Seite |
-| K3 Breite minimiert | bar_probe | {messen} | = Baseline |
+| K2 Bar-Breite / Rand bei 360 px Viewport | bar_probe `--width 360` | 223 px / Rand 69 px | Rand ≥ 8 px je Seite |
+| K3 Breite minimiert | bar_probe | 48 px | = Baseline |
 | K4 Tempo-Anzeige in Leiste | bar_probe (`.rate` vorhanden, Text) | n/a | „1×“ bei leerem Storage |
 | K5 Klick `+` / `−` sendet | bar_probe (protokollierte Nachricht) | n/a | `adjustRate [0.1]` / `[-0.1]` |
 | K6 Anzeige folgt externer Änderung | bar_probe: `storage.set({rate: 1.5})` → Text `1.5×` (Stub-Timing, nur Verdrahtung); echte Latenz aus P1 (c) | n/a | ja; P1: ≤ 1 s |
@@ -139,11 +139,11 @@ keine
 
 ## 10. Definition of Done
 
-- [ ] Leiste zeigt `−` · Tempo · `+`; Klick ändert Rate über `adjustRate`; Anzeige folgt Popup/Hotkey/Stimmwechsel; minimiert unverändert (K3–K8)
-- [ ] Messung nachher ≥ Ziel, Vorher/Nachher-Zahlen im Umsetzungsbericht
-- [ ] Desktop-Firefox: Transport-Knöpfe, Hotkeys, Popup-Tempo unverändert (P1)
-- [ ] `bar_slower`/`bar_faster` in allen 26 Locales
-- [ ] Review ohne offene Blocker/High
+- [x] Leiste zeigt `−` · Tempo · `+`; Klick ändert Rate über `adjustRate`; Anzeige folgt Popup/Hotkey/Stimmwechsel; minimiert unverändert (K3–K8)
+- [x] Messung nachher ≥ Ziel, Vorher/Nachher-Zahlen im Umsetzungsbericht
+- [x] Desktop-Firefox: Transport-Knöpfe, Hotkeys, Popup-Tempo unverändert (P1)
+- [x] `bar_slower`/`bar_faster` in allen 26 Locales
+- [x] Review ohne offene Blocker/High
 
 # Teil B: Plan (Wie)
 
@@ -180,7 +180,7 @@ QUELLE: `js/control-bar.js:16-23` (Icons als Material-Pfade, `viewBox 0 0 24 24`
 
 ### Schritt 0: Harness bauen, Baseline messen
 
-- [ ] erledigt
+- [x] erledigt
 - **Aktion:** CREATE · **Datei:** `tools/hltest/bar_probe.py` (~90 Zeilen) + 3 Zeilen in `tools/hltest/README.md`
 - **Umsetzen:**
   - Argumente `--width` (Default 1280), `--browser` (Default firefox).
@@ -193,7 +193,7 @@ QUELLE: `js/control-bar.js:16-23` (Icons als Material-Pfade, `viewBox 0 0 24 24`
 
 ### Schritt 1: `js/events.js` – `adjustRate` als Handler
 
-- [ ] erledigt
+- [x] erledigt
 - **Aktion:** UPDATE · **Datei:** `js/events.js` · **Zeilen:** 12-25
 - **Umsetzen:** `adjustRate,` in `handlers` ergänzen (nach `seek`). Funktion selbst unverändert (Z. 399-405).
 - **Falle:** Handler gibt `undefined` zurück → `bgPageInvoke` löst mit `undefined` auf; ok.
@@ -201,7 +201,7 @@ QUELLE: `js/control-bar.js:16-23` (Icons als Material-Pfade, `viewBox 0 0 24 24`
 
 ### Schritt 2: `js/defaults.js` – `formatRate`
 
-- [ ] erledigt
+- [x] erledigt
 - **Aktion:** UPDATE · **Datei:** `js/defaults.js` · direkt nach `observeSetting` (endet Z. 261)
 - **Umsetzen:**
   `function formatRate(rate) { return (rate || defaults.rate).toFixed(2).replace(/\.?0+$/, "") + "×" }`
@@ -209,7 +209,7 @@ QUELLE: `js/control-bar.js:16-23` (Icons als Material-Pfade, `viewBox 0 0 24 24`
 
 ### Schritt 3: `js/popup.js` – geteilte Wege nutzen
 
-- [ ] erledigt
+- [x] erledigt
 - **Aktion:** UPDATE · **Datei:** `js/popup.js` · **Zeilen:** 184-189, 325-336
 - **Umsetzen:**
   - Z. 187-188: `$("#speed-display").text(formatRate(s[rateKey]))`.
@@ -219,7 +219,7 @@ QUELLE: `js/control-bar.js:16-23` (Icons als Material-Pfade, `viewBox 0 0 24 24`
 
 ### Schritt 4: `js/control-bar.js` – Tempo-Gruppe
 
-- [ ] erledigt
+- [x] erledigt
 - **Aktion:** UPDATE · **Datei:** `js/control-bar.js`
 - **Umsetzen:**
   - Zustand (Z. 12-13): `rateLabel = null, rateSub = null` ergänzen.
@@ -248,14 +248,14 @@ QUELLE: `js/control-bar.js:16-23` (Icons als Material-Pfade, `viewBox 0 0 24 24`
 
 ### Schritt 5: `_locales/*/messages.json` – 2 Keys
 
-- [ ] erledigt
+- [x] erledigt
 - **Aktion:** UPDATE · **Dateien:** alle 26 `_locales/*/messages.json`
 - **Umsetzen:** nach `bar_expand` `bar_slower` („Slower“) und `bar_faster` („Faster“), von Hand übersetzt (de: „Langsamer“/„Schneller“), Format wie bestehende `bar_*`.
 - **Prüfen:** `for f in _locales/*/messages.json; do node -e "const m=require('./$f'); if(!m.bar_slower||!m.bar_faster) throw '$f'"; done` ohne Ausgabe.
 
 ### Schritt 6: Abnahme
 
-- [ ] erledigt
+- [x] erledigt
 - **Umsetzen:** bar_probe (1280, 360), P1, P2; Werte in §4/Umsetzungsbericht.
 - **Prüfen:** alle Ziele aus §4 erreicht.
 
@@ -282,17 +282,40 @@ QUELLE: `js/control-bar.js:16-23` (Icons als Material-Pfade, `viewBox 0 0 24 24`
 
 ## Umsetzungsbericht
 
-Nach der Umsetzung ausfüllen. **Datum:** …
+**Datum:** 2026-12-18
 
 | Aspekt | Plan | Tatsächlich | Grund |
 | --- | --- | --- | --- |
+| Media-Regel < 400 px | `button { width: 36px }` | `button.full { width: 36px; height: 36px; align-self: center }`, vor Tempo-Regel | `button` traf auch Expand-Knopf (K3 bei 360 px 44 statt 48); 36 × 40 war beim Hover oval |
+| Tempo-Knöpfe | 32 px breit | 32 × 32, `align-self: center` | 32 × 40 → Hover-Kreis oval (Lucas, P1) |
+| `adjustRate` | unverändert, Rennen nur dokumentieren | Aufrufe serialisiert (Promise-Kette, ~6 Zeilen) | Review Runde 2 (important); Leiste macht schnelles Doppelklicken wahrscheinlicher |
+| bar_probe | K8 = Listener nach `hide()` | zusätzlich Listener im sichtbaren Zustand | sonst ist K8 = 0 auch ohne Abo trivial erfüllt |
+| Baseline K2 | Rand 68 px | 69 px | Rundung |
 
 | KPI | Vorher | Nachher |
 | --- | --- | --- |
+| K1 Bar-Breite 1280 px | 223 px | 340 px (≤ 380) |
+| K2 Breite / Rand 360 px | 223 px / 69 px | 320 px / 20 px (≥ 8) |
+| K3 minimiert | 48 px | 48 px (1280 und 360) |
+| K4 Anzeige | n/a | `1×` |
+| K5 `+`/`−` | n/a | `adjustRate [0.1]` / `[-0.1]` |
+| K6 folgt externer Änderung | n/a | ja (Stub ~50 ms); P1: Popup `−` → Leiste folgt |
+| K7 folgt Stimmwechsel | n/a | `0.8×` |
+| K8 Listener sichtbar / nach `hide()` | 0 / 0 | 1 / 0 |
+| K9 Desktop-FF (P1) | Popup nötig | 1 Klick, alle Punkte a–h ok |
+| K10 Android (P2, Pixel 7a) | Bar passt | Wikipedia mobil: passt, Tippen wirkt, minimiert unverändert; Desktop-Seite ohne viewport: Leiste klein (Fenix-Zoom 980 px, wie bisher) |
+| Doppel-`adjustRate` (4 schnelle Aufrufe + + − +, Node-Sim) | 1.1 | 1.2 |
+| Bar-Höhe < 400 px | 48 px | 44 px |
 
 | Syntax/Build/Lint | Verhalten | Silent-Failure | Review |
 | --- | --- | --- | --- |
+| ✓ / ✓ / 0 Fehler, 12 Warnungen (= master) | bar_probe 1280 + 360 ✓, P1 ✓, P2 ✓ | 4 Hinweise, keiner behoben: Fehler geloggt wie bei Transport-Knöpfen, Default = tatsächliche Rate | 2 Runden |
 
-Entschieden vom Agenten (Umsetzung): „keine“ oder Tabelle (Entscheidung · Verworfen · Warum · Prinzip).
+Entschieden vom Agenten (Umsetzung):
 
-Behobene Review-Befunde, nicht behobene mit Grund:
+| Entscheidung | Verworfen | Warum | Prinzip |
+| --- | --- | --- | --- |
+| Leiste < 400 px 44 statt 48 px hoch (Knöpfe 36 × 36) | 36 × 40 (oval) | runde Hover-Kreise; Toast-Abstand wird nur größer | 3/4 |
+| `adjustRate` serialisiert | Rennen nur dokumentieren | Klicks gehen sonst verloren, Fix klein | 2/4 |
+
+Behobene Review-Befunde: R1 `bar_probe.py` lag als Sync-Konfliktkopie `bar_probe [conflicted].py` im Index → umbenannt; R2 Lese-/Schreib-Rennen in `adjustRate` → serialisiert. Offen: keine.

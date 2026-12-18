@@ -423,5 +423,11 @@
   },
   "bar_expand": {
     "message": "Показати керування відтворенням"
+  },
+  "bar_slower": {
+    "message": "Повільніше"
+  },
+  "bar_faster": {
+    "message": "Швидше"
   }
 }

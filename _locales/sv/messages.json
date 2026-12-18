@@ -423,5 +423,11 @@
   },
   "bar_expand": {
     "message": "Visa uppspelningskontroller"
+  },
+  "bar_slower": {
+    "message": "Långsammare"
+  },
+  "bar_faster": {
+    "message": "Snabbare"
   }
 }

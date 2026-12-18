@@ -423,5 +423,11 @@
   },
   "bar_expand": {
     "message": "顯示播放控制項"
+  },
+  "bar_slower": {
+    "message": "減速"
+  },
+  "bar_faster": {
+    "message": "加速"
   }
 }

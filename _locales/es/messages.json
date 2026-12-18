@@ -423,5 +423,11 @@
   },
   "bar_expand": {
     "message": "Mostrar controles de reproducción"
+  },
+  "bar_slower": {
+    "message": "Más lento"
+  },
+  "bar_faster": {
+    "message": "Más rápido"
   }
 }

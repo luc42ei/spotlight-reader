@@ -423,5 +423,11 @@
   },
   "bar_expand": {
     "message": "إظهار عناصر التحكم في التشغيل"
+  },
+  "bar_slower": {
+    "message": "أبطأ"
+  },
+  "bar_faster": {
+    "message": "أسرع"
   }
 }

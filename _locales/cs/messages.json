@@ -423,5 +423,11 @@
   },
   "bar_expand": {
     "message": "Zobrazit ovládání přehrávání"
+  },
+  "bar_slower": {
+    "message": "Pomaleji"
+  },
+  "bar_faster": {
+    "message": "Rychleji"
   }
 }

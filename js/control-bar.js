@@ -10,7 +10,7 @@ var raControlBar = (function() {
   var POLL_MS = 700
   var STOP_GRACE_MS = 1500   // brief STOPPED blips between chunks must not hide the bar
   var host = null, root = null, btnPlay = null, btnPause = null, pollTimer = null, stoppedSince = 0, minimized = false,
-    pending = false, generation = 0
+    pending = false, generation = 0, rateLabel = null, rateSub = null
 
   var ICONS = {
     rewind: "M11 18V6l-8.5 6 8.5 6zm.5-6l8.5 6V6l-8.5 6z",
@@ -18,6 +18,8 @@ var raControlBar = (function() {
     pause: "M6 19h4V5H6v14zm8-14v14h4V5h-4z",
     stop: "M6 6h12v12H6z",
     forward: "M4 18l8.5-6L4 6v12zm9-12v12l8.5-6L13 6z",
+    slower: "M19 13H5v-2h14v2z",
+    faster: "M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z",
     minimize: "M16.59 8.59L12 13.17 7.41 8.59 6 10l6 6 6-6z",
     expand: "M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z",
   }
@@ -34,6 +36,10 @@ var raControlBar = (function() {
     "button:hover { background: rgba(0,0,0,.08); }",
     "button:focus-visible { outline: 2px solid #1a73e8; }",
     "svg { width: 24px; height: 24px; fill: currentColor; }",
+    "@media (max-width: 400px) { button.full { width: 36px; height: 36px; align-self: center; } }",
+    "button.slower, button.faster { width: 32px; height: 32px; align-self: center; }",
+    ".rate { display: flex; align-items: center; justify-content: center; min-width: 40px;",
+    "  font-size: 13px; font-variant-numeric: tabular-nums; user-select: none; }",
     ".sep { width: 1px; margin: 8px 2px; background: currentColor; opacity: .25; }",
     ".min .full, .bar:not(.min) .mini { display: none; }",
     "[hidden] { display: none !important; }",
@@ -66,8 +72,8 @@ var raControlBar = (function() {
     return b
   }
 
-  function invoke(method) {
-    return bgPageInvoke(method).catch(function(err) {
+  function invoke(method, args) {
+    return bgPageInvoke(method, args).catch(function(err) {
       console.warn("Spotlight Reader:", method, err)
       // extension context invalidated (reload/update) — nothing left to control
       if (/invalidated|dead object/i.test(String(err && err.message || err))) hide()
@@ -105,6 +111,10 @@ var raControlBar = (function() {
       button("stop", "bar_stop", "Stop", function() { invoke("stop"); hide() }),
       button("forward", "bar_forward", "Forward", function() { invoke("forward") }),
       sep(),
+      button("slower", "bar_slower", "Slower", function() { invoke("adjustRate", [-0.1]) }, "full slower"),
+      rateLabel = rateDisplay(),
+      button("faster", "bar_faster", "Faster", function() { invoke("adjustRate", [0.1]) }, "full faster"),
+      sep(),
       button("minimize", "bar_minimize", "Minimize", function() { setMinimized(true) }),
       button("expand", "bar_expand", "Show playback controls", function() { setMinimized(false) }, "mini")
     )
@@ -120,6 +130,22 @@ var raControlBar = (function() {
     if (topLayer) host.setAttribute("popover", "manual")
     document.documentElement.appendChild(host)
     if (topLayer) try { host.showPopover() } catch (e) {}
+    // display follows the stored rate of the current voice, whoever changes it
+    rateSub = observeSetting("voiceName").pipe(
+      rxjs.switchMap(function(v) { return observeSetting("rate" + (v || "")) })
+    ).subscribe(
+      function(rate) { if (rateLabel) rateLabel.textContent = formatRate(rate) },
+      function(err) { console.warn("Spotlight Reader:", err) }
+    )
+  }
+
+  function rateDisplay() {
+    var span = document.createElement("span")
+    span.className = "full rate"
+    span.title = msg("options_rate_label", "Speed")
+    span.setAttribute("aria-live", "polite")
+    span.textContent = formatRate()
+    return span
   }
 
   function sep() {
@@ -197,7 +223,8 @@ var raControlBar = (function() {
     if (pollTimer) clearInterval(pollTimer)
     pollTimer = null
     if (host) host.remove()
-    host = root = btnPlay = btnPause = null
+    if (rateSub) rateSub.unsubscribe()
+    host = root = btnPlay = btnPause = rateLabel = rateSub = null
     stoppedSince = 0
   }
 

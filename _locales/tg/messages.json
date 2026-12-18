@@ -423,5 +423,11 @@
   },
   "bar_expand": {
     "message": "Нишон додани идоракунии пахш"
+  },
+  "bar_slower": {
+    "message": "Сусттар"
+  },
+  "bar_faster": {
+    "message": "Тезтар"
   }
 }

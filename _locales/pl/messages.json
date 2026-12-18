@@ -423,5 +423,11 @@
   },
   "bar_expand": {
     "message": "Pokaż sterowanie odtwarzaniem"
+  },
+  "bar_slower": {
+    "message": "Wolniej"
+  },
+  "bar_faster": {
+    "message": "Szybciej"
   }
 }

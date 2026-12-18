@@ -423,5 +423,11 @@
   },
   "bar_expand": {
     "message": "Oynatma denetimlerini göster"
+  },
+  "bar_slower": {
+    "message": "Daha yavaş"
+  },
+  "bar_faster": {
+    "message": "Daha hızlı"
   }
 }

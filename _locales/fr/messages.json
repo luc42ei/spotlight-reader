@@ -423,5 +423,11 @@
   },
   "bar_expand": {
     "message": "Afficher les commandes de lecture"
+  },
+  "bar_slower": {
+    "message": "Plus lent"
+  },
+  "bar_faster": {
+    "message": "Plus rapide"
   }
 }

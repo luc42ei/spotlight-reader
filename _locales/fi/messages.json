@@ -423,5 +423,11 @@
   },
   "bar_expand": {
     "message": "Näytä toistosäätimet"
+  },
+  "bar_slower": {
+    "message": "Hitaammin"
+  },
+  "bar_faster": {
+    "message": "Nopeammin"
   }
 }

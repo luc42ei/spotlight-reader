@@ -20,6 +20,7 @@ var handlers = {
   forward: forward,
   rewind: rewind,
   seek: seek,
+  adjustRate,
   authWavenet: authWavenet,
   managePiperVoices,
 }
@@ -396,7 +397,16 @@ function seek(n) {
 
 
 
-async function adjustRate(delta) {
+// bar, popup and hotkeys may fire in quick succession: run one read-modify-write at a time
+let rateQueue = Promise.resolve()
+
+function adjustRate(delta) {
+  const run = rateQueue.then(() => adjustRateNow(delta))
+  rateQueue = run.catch(() => {})   // errors still reach the caller through `run`
+  return run
+}
+
+async function adjustRateNow(delta) {
   const {voiceName} = await getSettings(["voiceName"])
   const key = "rate" + (voiceName || "")
   const {[key]: current} = await getSettings([key])

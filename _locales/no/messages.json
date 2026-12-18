@@ -423,5 +423,11 @@
   },
   "bar_expand": {
     "message": "Vis avspillingskontroller"
+  },
+  "bar_slower": {
+    "message": "Saktere"
+  },
+  "bar_faster": {
+    "message": "Raskere"
   }
 }

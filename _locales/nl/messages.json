@@ -423,5 +423,11 @@
   },
   "bar_expand": {
     "message": "Afspeelknoppen tonen"
+  },
+  "bar_slower": {
+    "message": "Langzamer"
+  },
+  "bar_faster": {
+    "message": "Sneller"
   }
 }

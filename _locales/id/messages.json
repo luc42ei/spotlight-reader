@@ -423,5 +423,11 @@
   },
   "bar_expand": {
     "message": "Tampilkan kontrol pemutaran"
+  },
+  "bar_slower": {
+    "message": "Lebih lambat"
+  },
+  "bar_faster": {
+    "message": "Lebih cepat"
   }
 }

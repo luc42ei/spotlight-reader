@@ -435,5 +435,11 @@
   },
   "bar_expand": {
     "message": "Show playback controls"
+  },
+  "bar_slower": {
+    "message": "Slower"
+  },
+  "bar_faster": {
+    "message": "Faster"
   }
 }

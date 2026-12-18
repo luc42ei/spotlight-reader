@@ -423,5 +423,11 @@
   },
   "bar_expand": {
     "message": "Wiedergabesteuerung einblenden"
+  },
+  "bar_slower": {
+    "message": "Langsamer"
+  },
+  "bar_faster": {
+    "message": "Schneller"
   }
 }

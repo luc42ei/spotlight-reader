@@ -423,5 +423,11 @@
   },
   "bar_expand": {
     "message": "Vis afspilningsknapper"
+  },
+  "bar_slower": {
+    "message": "Langsommere"
+  },
+  "bar_faster": {
+    "message": "Hurtigere"
   }
 }

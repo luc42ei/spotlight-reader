@@ -260,6 +260,10 @@ function observeSetting(name) {
   )
 }
 
+function formatRate(rate) {
+  return (rate || defaults.rate).toFixed(2).replace(/\.?0+$/, "") + "×"
+}
+
 
 /**
  * VOICES

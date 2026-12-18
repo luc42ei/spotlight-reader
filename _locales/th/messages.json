@@ -423,5 +423,11 @@
   },
   "bar_expand": {
     "message": "แสดงตัวควบคุมการเล่น"
+  },
+  "bar_slower": {
+    "message": "ช้าลง"
+  },
+  "bar_faster": {
+    "message": "เร็วขึ้น"
   }
 }
