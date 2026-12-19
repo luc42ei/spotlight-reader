@@ -155,15 +155,6 @@
   "options_highlighting_window": {
     "message": "Mostrar en una ventana separada"
   },
-  "options_audio_playback": {
-    "message": "Reproducción de audio"
-  },
-  "options_audio_playback_standalone": {
-    "message": "Usar pestaña separada"
-  },
-  "options_audio_playback_embedded": {
-    "message": "En pagina"
-  },
   "options_hotkeys_link": {
     "message": "Editar teclas de acceso directo"
   },
@@ -178,21 +169,6 @@
   },
   "player_tab_explanation": {
     "message": "Leer en voz alta utiliza esta pestaña para la reproducción de audio. Esta pestaña se cerrará automáticamente después de 5 minutos sin actividad."
-  },
-  "player_hidethistab_link": {
-    "message": "Ocultar esta pestaña"
-  },
-  "player_hidethistab_dialog_title": {
-    "message": "¿Ocultar esta pestaña?"
-  },
-  "player_hidethistab_dialog_body": {
-    "message": "Si oculta esta pestaña, Leer en voz alta reproducirá audio dentro de la página web actual. Esto significa que navegar fuera de la página hará que el discurso se detenga. (Esta configuración se puede revertir desde la página Opciones de extensión)"
-  },
-  "player_hidethistab_dialog_ok_button": {
-    "message": "Esconder"
-  },
-  "player_hidethistab_dialog_cancel_button": {
-    "message": "Cancelar"
   },
   "player_permission_dialog_title": {
     "message": "Permiso solicitado"

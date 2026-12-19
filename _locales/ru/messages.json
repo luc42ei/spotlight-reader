@@ -155,15 +155,6 @@
   "options_highlighting_window": {
     "message": "Показать в отдельном окне"
   },
-  "options_audio_playback": {
-    "message": "Воспроизведение аудио"
-  },
-  "options_audio_playback_standalone": {
-    "message": "Использовать отдельную вкладку"
-  },
-  "options_audio_playback_embedded": {
-    "message": "На странице"
-  },
   "options_hotkeys_link": {
     "message": "Изменить сочетания клавиш"
   },
@@ -178,21 +169,6 @@
   },
   "player_tab_explanation": {
     "message": "Функция «Чтение вслух» использует эту вкладку для воспроизведения звука. Эта вкладка автоматически закроется через 5 минут бездействия."
-  },
-  "player_hidethistab_link": {
-    "message": "Скрыть эту вкладку"
-  },
-  "player_hidethistab_dialog_title": {
-    "message": "Скрыть эту вкладку?"
-  },
-  "player_hidethistab_dialog_body": {
-    "message": "Если вы скроете эту вкладку, «Читать вслух» будет воспроизводить аудио на текущей веб-странице. Это означает, что переход со страницы приведет к остановке речи. (Эту настройку можно отменить на странице параметров расширения)"
-  },
-  "player_hidethistab_dialog_ok_button": {
-    "message": "Скрывать"
-  },
-  "player_hidethistab_dialog_cancel_button": {
-    "message": "Отмена"
   },
   "player_permission_dialog_title": {
     "message": "Запрошено разрешение"

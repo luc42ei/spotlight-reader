@@ -155,15 +155,6 @@
   "options_highlighting_window": {
     "message": "Visa i separat fönster"
   },
-  "options_audio_playback": {
-    "message": "Ljuduppspelning"
-  },
-  "options_audio_playback_standalone": {
-    "message": "Använd separat flik"
-  },
-  "options_audio_playback_embedded": {
-    "message": "På sidan"
-  },
   "options_hotkeys_link": {
     "message": "Redigera kortkommandon"
   },
@@ -178,21 +169,6 @@
   },
   "player_tab_explanation": {
     "message": "Spotlight Reader använder denna flik för ljuduppspelning. Denna flik stängs automatiskt efter 5 minuters inaktivitet."
-  },
-  "player_hidethistab_link": {
-    "message": "Dölj denna flik"
-  },
-  "player_hidethistab_dialog_title": {
-    "message": "Dölj denna flik?"
-  },
-  "player_hidethistab_dialog_body": {
-    "message": "Om du döljer denna flik kommer Spotlight Reader att spela upp ljud inne på den aktuella webbsidan. Det betyder att navigering bort från sidan kommer att stoppa talet.\n\n(Denna inställning kan återställas från tilläggets alternativsida)"
-  },
-  "player_hidethistab_dialog_ok_button": {
-    "message": "Dölj"
-  },
-  "player_hidethistab_dialog_cancel_button": {
-    "message": "Avbryt"
   },
   "player_permission_dialog_title": {
     "message": "Behörighet begärd"

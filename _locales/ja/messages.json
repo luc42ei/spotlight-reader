@@ -155,15 +155,6 @@
   "options_highlighting_window": {
     "message": "別ウィンドウで表示"
   },
-  "options_audio_playback": {
-    "message": "オーディオ再生"
-  },
-  "options_audio_playback_standalone": {
-    "message": "別のタブを使用する"
-  },
-  "options_audio_playback_embedded": {
-    "message": "ページ内"
-  },
   "options_hotkeys_link": {
     "message": "ショートカットキーを編集する"
   },
@@ -178,21 +169,6 @@
   },
   "player_tab_explanation": {
     "message": "読み上げでは、このタブを使用して音声を再生します。このタブは、5 分間操作がないと自動的に閉じます。"
-  },
-  "player_hidethistab_link": {
-    "message": "このタブを非表示"
-  },
-  "player_hidethistab_dialog_title": {
-    "message": "このタブを非表示にしますか?"
-  },
-  "player_hidethistab_dialog_body": {
-    "message": "このタブを非表示にすると、読み上げは現在の Web ページ内で音声を再生します。これは、ページから離れると音声が停止することを意味します。 (この設定は、拡張機能の [オプション] ページから元に戻すことができます)"
-  },
-  "player_hidethistab_dialog_ok_button": {
-    "message": "隠れる"
-  },
-  "player_hidethistab_dialog_cancel_button": {
-    "message": "キャンセル"
   },
   "player_permission_dialog_title": {
     "message": "許可が必要です"

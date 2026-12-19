@@ -155,15 +155,6 @@
   "options_highlighting_window": {
     "message": "Tonen in apart venster"
   },
-  "options_audio_playback": {
-    "message": "Audio afspelen"
-  },
-  "options_audio_playback_standalone": {
-    "message": "Apart tabblad gebruiken"
-  },
-  "options_audio_playback_embedded": {
-    "message": "Op de pagina"
-  },
   "options_hotkeys_link": {
     "message": "Sneltoetsen bewerken"
   },
@@ -178,21 +169,6 @@
   },
   "player_tab_explanation": {
     "message": "Spotlight Reader gebruikt dit tabblad voor audio afspelen. Dit tabblad wordt automatisch gesloten na 5 minuten inactiviteit."
-  },
-  "player_hidethistab_link": {
-    "message": "Dit tabblad verbergen"
-  },
-  "player_hidethistab_dialog_title": {
-    "message": "Dit tabblad verbergen?"
-  },
-  "player_hidethistab_dialog_body": {
-    "message": "Als u dit tabblad verbergt, speelt Spotlight Reader audio af binnen de huidige webpagina. Dit betekent dat het verlaten van de pagina de spraak stopt.\n\n(Deze instelling kan worden teruggedraaid via de Opties-pagina van de extensie)"
-  },
-  "player_hidethistab_dialog_ok_button": {
-    "message": "Verbergen"
-  },
-  "player_hidethistab_dialog_cancel_button": {
-    "message": "Annuleren"
   },
   "player_permission_dialog_title": {
     "message": "Toestemming gevraagd"

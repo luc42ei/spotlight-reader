@@ -155,15 +155,6 @@
   "options_highlighting_window": {
     "message": "แสดงในหน้าต่างแยก"
   },
-  "options_audio_playback": {
-    "message": "การเล่นเสียง"
-  },
-  "options_audio_playback_standalone": {
-    "message": "ใช้แท็บแยก"
-  },
-  "options_audio_playback_embedded": {
-    "message": "ในหน้าเว็บ"
-  },
   "options_hotkeys_link": {
     "message": "แก้ไขปุ่มลัด"
   },
@@ -178,21 +169,6 @@
   },
   "player_tab_explanation": {
     "message": "Spotlight Reader ใช้แท็บนี้สำหรับการเล่นเสียง แท็บนี้จะปิดอัตโนมัติหลังจากไม่มีกิจกรรม 5 นาที"
-  },
-  "player_hidethistab_link": {
-    "message": "ซ่อนแท็บนี้"
-  },
-  "player_hidethistab_dialog_title": {
-    "message": "ซ่อนแท็บนี้?"
-  },
-  "player_hidethistab_dialog_body": {
-    "message": "หากคุณซ่อนแท็บนี้ Spotlight Reader จะเล่นเสียงภายในหน้าเว็บปัจจุบัน ซึ่งหมายความว่าการนำทางออกจากหน้าจะทำให้การพูดหยุด\n\n(การตั้งค่านี้สามารถย้อนกลับได้จากหน้าตัวเลือกส่วนขยาย)"
-  },
-  "player_hidethistab_dialog_ok_button": {
-    "message": "ซ่อน"
-  },
-  "player_hidethistab_dialog_cancel_button": {
-    "message": "ยกเลิก"
   },
   "player_permission_dialog_title": {
     "message": "ขอสิทธิ์"

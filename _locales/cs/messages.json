@@ -155,15 +155,6 @@
   "options_highlighting_window": {
     "message": "Zobrazit v samostatném okně"
   },
-  "options_audio_playback": {
-    "message": "Přehrávání zvuku"
-  },
-  "options_audio_playback_standalone": {
-    "message": "Použít samostatnou kartu"
-  },
-  "options_audio_playback_embedded": {
-    "message": "Na stránce"
-  },
   "options_hotkeys_link": {
     "message": "Upravit klávesové zkratky"
   },
@@ -178,21 +169,6 @@
   },
   "player_tab_explanation": {
     "message": "Spotlight Reader používá tuto kartu pro přehrávání zvuku. Tato karta se automaticky zavře po 5 minutách nečinnosti."
-  },
-  "player_hidethistab_link": {
-    "message": "Skrýt tuto kartu"
-  },
-  "player_hidethistab_dialog_title": {
-    "message": "Skrýt tuto kartu?"
-  },
-  "player_hidethistab_dialog_body": {
-    "message": "Pokud skryjete tuto kartu, Spotlight Reader bude přehrávat zvuk uvnitř aktuální webové stránky. To znamená, že opuštění stránky způsobí zastavení řeči.\n\n(Toto nastavení lze vrátit zpět ze stránky možností rozšíření)"
-  },
-  "player_hidethistab_dialog_ok_button": {
-    "message": "Skrýt"
-  },
-  "player_hidethistab_dialog_cancel_button": {
-    "message": "Zrušit"
   },
   "player_permission_dialog_title": {
     "message": "Vyžadováno oprávnění"

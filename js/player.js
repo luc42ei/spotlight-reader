@@ -1,5 +1,4 @@
 
-const isEmbedded = top != self
 var queryString = new URLSearchParams(location.search)
 var activeDoc;
 var playbackError = null;
@@ -110,7 +109,7 @@ if (queryString.has("autoclose")) {
     rxjs.switchMap(([isIdle, piper]) =>
       rxjs.iif(
         () => isIdle,
-        rxjs.timer(queryString.get("autoclose") == "long" || piper ? 15*60*1000 : 5*60*1000),
+        rxjs.timer(piper ? 15*60*1000 : 5*60*1000),
         rxjs.EMPTY
       )
     )
@@ -128,7 +127,6 @@ var messageHandlers = {
   forward: forward,
   rewind: rewind,
   seek: seek,
-  close: closePlayer,
   shouldPlaySilence: shouldPlaySilence.bind({}),
   startPairing: () => phoneTtsEngine.startPairing(),
   isPaired: () => phoneTtsEngine.isPaired(),
@@ -166,8 +164,6 @@ async function startPlayer() {
 }
 
 async function isOtherPlayerRunning() {
-  //opener tabs (Opera locked-fullscreen fallback) replace a player that cannot play
-  if (isEmbedded || queryString.has("opener")) return false
   //peek: don't clear the other player's pending playbackError;
   //no receiver ("Could not establish connection") or no answer both mean no other player
   const result = await brapi.runtime.sendMessage({dest: "player", method: "getPlaybackState", args: [{peek: true}]})
@@ -180,37 +176,16 @@ async function isOtherPlayerRunning() {
 }
 
 function checkIn() {
-  if (queryString.has("opener")) {
-    brapi.runtime.sendMessage({dest: queryString.get("opener"), method: "playerCheckIn"})
-      .catch(console.error)
-  } else {
-    bgPageInvoke("playerCheckIn")
-      .catch(console.error)
-  }
+  bgPageInvoke("playerCheckIn")
+    .catch(console.error)
 }
 
 document.addEventListener("DOMContentLoaded", initialize)
 
 
 
-async function initialize() {
+function initialize() {
   setI18nText()
-
-  $("#hidethistab-link")
-    .toggle(canUseEmbeddedPlayer() && !(await getSettings()).useEmbeddedPlayer)
-    .click(function() {
-      $("#dialog-backdrop, #hidethistab-dialog").show()
-    })
-
-  $("#hidethistab-dialog .btn, #hidethistab-dialog .close")
-    .click(function(event) {
-      $("#dialog-backdrop, #hidethistab-dialog").hide()
-      if ($(event.target).is(".btn-ok")) {
-        updateSettings({useEmbeddedPlayer: true})
-          .then(() => window.close())
-          .catch(console.error)
-      }
-    })
 }
 
 function playText(text, opts) {
@@ -468,8 +443,7 @@ function seek(n) {
 }
 
 function closePlayer() {
-  if (top == self) window.close()
-  else location.href = "about:blank"
+  window.close()
 }
 
 function handleError(err) {
@@ -553,20 +527,15 @@ async function shouldPlaySilence(providerId) {
 }
 
 function managePiperVoices() {
-  if (isEmbedded) {
-    return "POPOUT"
-  }
-  else {
-    rxjs.firstValueFrom(piperObservable)
-      .catch(console.error)
-    brapi.tabs.getCurrent()
-      .then(tab => Promise.all([
-        brapi.windows && brapi.windows.update(tab.windowId, {focused: true}),
-        brapi.tabs.update(tab.id, {active: true})
-      ]))
-      .catch(console.error)
-    return "OK"
-  }
+  rxjs.firstValueFrom(piperObservable)
+    .catch(console.error)
+  brapi.tabs.getCurrent()
+    .then(tab => Promise.all([
+      brapi.windows && brapi.windows.update(tab.windowId, {focused: true}),
+      brapi.tabs.update(tab.id, {active: true})
+    ]))
+    .catch(console.error)
+  return "OK"
 }
 
 function createPiperFrame() {

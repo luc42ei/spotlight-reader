@@ -155,15 +155,6 @@
   "options_highlighting_window": {
     "message": "Mostrar em janela separada"
   },
-  "options_audio_playback": {
-    "message": "Reprodução de áudio"
-  },
-  "options_audio_playback_standalone": {
-    "message": "Usar aba separada"
-  },
-  "options_audio_playback_embedded": {
-    "message": "Na página"
-  },
   "options_hotkeys_link": {
     "message": "Editar teclas de atalho"
   },
@@ -178,21 +169,6 @@
   },
   "player_tab_explanation": {
     "message": "O Spotlight Reader usa esta aba para reprodução de áudio. Esta aba será fechada automaticamente após 5 minutos de inatividade."
-  },
-  "player_hidethistab_link": {
-    "message": "Ocultar esta aba"
-  },
-  "player_hidethistab_dialog_title": {
-    "message": "Ocultar esta aba?"
-  },
-  "player_hidethistab_dialog_body": {
-    "message": "Se você ocultar esta aba, o Spotlight Reader reproduzirá o áudio dentro da página web atual. Isso significa que sair da página fará a fala parar.\n\n(Esta configuração pode ser revertida na página de Opções da extensão)"
-  },
-  "player_hidethistab_dialog_ok_button": {
-    "message": "Ocultar"
-  },
-  "player_hidethistab_dialog_cancel_button": {
-    "message": "Cancelar"
   },
   "player_permission_dialog_title": {
     "message": "Permissão solicitada"

@@ -155,15 +155,6 @@
   "options_highlighting_window": {
     "message": "عرض في نافذة منفصلة"
   },
-  "options_audio_playback": {
-    "message": "تشغيل الصوت"
-  },
-  "options_audio_playback_standalone": {
-    "message": "استخدام علامة تبويب منفصلة"
-  },
-  "options_audio_playback_embedded": {
-    "message": "في الصفحة"
-  },
   "options_hotkeys_link": {
     "message": "تعديل مفاتيح الاختصار"
   },
@@ -178,21 +169,6 @@
   },
   "player_tab_explanation": {
     "message": "يستخدم Spotlight Reader علامة التبويب هذه لتشغيل الصوت. ستُغلق علامة التبويب هذه تلقائياً بعد 5 دقائق من عدم النشاط."
-  },
-  "player_hidethistab_link": {
-    "message": "إخفاء علامة التبويب هذه"
-  },
-  "player_hidethistab_dialog_title": {
-    "message": "إخفاء علامة التبويب هذه؟"
-  },
-  "player_hidethistab_dialog_body": {
-    "message": "إذا أخفيت علامة التبويب هذه، سيقوم Spotlight Reader بتشغيل الصوت داخل صفحة الويب الحالية. هذا يعني أن الانتقال بعيداً عن الصفحة سيؤدي إلى توقف الكلام.\n\n(يمكن التراجع عن هذا الإعداد من صفحة خيارات الإضافة)"
-  },
-  "player_hidethistab_dialog_ok_button": {
-    "message": "إخفاء"
-  },
-  "player_hidethistab_dialog_cancel_button": {
-    "message": "إلغاء"
   },
   "player_permission_dialog_title": {
     "message": "طلب إذن"

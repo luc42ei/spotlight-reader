@@ -197,7 +197,7 @@ var currentTask = {
 
 async function playText(text, opts) {
   const hasPlayer = await stop().then(res => res == true, err => false)
-  if (!hasPlayer) await injectPlayer(await getActiveTab())
+  if (!hasPlayer) await injectPlayer()
   await sendToPlayer({method: "playText", args: [text, opts]})
 }
 
@@ -331,7 +331,7 @@ async function playTab(tabId, opts) {
   const hasPlayer = await stop().then(res => res == true, err => false)
   // after stop(): the player can't write the old position back anymore
   if (opts && opts.fromStart) await clearReadPosition(tab.url)
-  if (!hasPlayer) await injectPlayer(tab)
+  if (!hasPlayer) await injectPlayer()
   await sendToPlayer({method: "playTab"})
 }
 
@@ -504,7 +504,6 @@ async function openPdfViewer(tabId, pdfUrl) {
 async function managePiperVoices() {
   const result = await sendToPlayer({method: "managePiperVoices"}).catch(err => false)
   if (result != "OK") {
-    if (result == "POPOUT") await sendToPlayer({method: "close"})
     await injectPlayer()
     await sendToPlayer({method: "managePiperVoices"})
   }
@@ -555,42 +554,10 @@ async function injectContentScript(tab, frameId, extraScripts) {
   console.info("Content handler", files)
 }
 
-async function injectPlayer(tab) {
-  const settings = await getSettings(["useEmbeddedPlayer", "piperVoices"])
+async function injectPlayer() {
   const promise = new Promise(f => handlers.playerCheckIn = f)
-  if (tab && settings.useEmbeddedPlayer
-    //don't use embedded player if there are Piper voices installed
-    && (settings.piperVoices || []).length == 0
-  ) {
-    try {
-      if (tab.incognito) {
-        //https://developer.chrome.com/docs/extensions/mv3/manifest/incognito/
-        throw new Error("Incognito tab")
-      }
-      await brapi.scripting.executeScript({
-        target: {tabId: tab.id},
-        func: createPlayerFrame
-      })
-    }
-    catch (err) {
-      console.warn("Cannot embed player", err)
-      await createPlayerTab()
-    }
-  }
-  else {
-    await createPlayerTab()
-  }
+  await createPlayerTab()
   await promise
-}
-
-function createPlayerFrame() {
-  const brapi = (typeof chrome != 'undefined') ? chrome : (typeof browser != 'undefined' ? browser : {})
-  const frame = document.createElement("iframe")
-  frame.src = brapi.runtime.getURL("player.html")
-  frame.style.position = "absolute"
-  frame.style.height = "0"
-  frame.style.borderWidth = "0"
-  document.body.appendChild(frame)
 }
 
 async function createPlayerTab() {

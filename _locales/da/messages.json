@@ -155,15 +155,6 @@
   "options_highlighting_window": {
     "message": "Vis i separat vindue"
   },
-  "options_audio_playback": {
-    "message": "Lydafspilning"
-  },
-  "options_audio_playback_standalone": {
-    "message": "Brug separat fane"
-  },
-  "options_audio_playback_embedded": {
-    "message": "På siden"
-  },
   "options_hotkeys_link": {
     "message": "Rediger genvejstaster"
   },
@@ -178,21 +169,6 @@
   },
   "player_tab_explanation": {
     "message": "Spotlight Reader bruger denne fane til lydafspilning. Denne fane lukkes automatisk efter 5 minutters inaktivitet."
-  },
-  "player_hidethistab_link": {
-    "message": "Skjul denne fane"
-  },
-  "player_hidethistab_dialog_title": {
-    "message": "Skjul denne fane?"
-  },
-  "player_hidethistab_dialog_body": {
-    "message": "Hvis du skjuler denne fane, vil Spotlight Reader afspille lyd inde på den aktuelle webside. Det betyder, at navigation væk fra siden vil stoppe talen.\n\n(Denne indstilling kan fortrydes fra udvidelsens indstillingsside)"
-  },
-  "player_hidethistab_dialog_ok_button": {
-    "message": "Skjul"
-  },
-  "player_hidethistab_dialog_cancel_button": {
-    "message": "Annuller"
   },
   "player_permission_dialog_title": {
     "message": "Tilladelse anmodet"

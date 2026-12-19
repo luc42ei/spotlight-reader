@@ -155,15 +155,6 @@
   "options_highlighting_window": {
     "message": "Mostra in una finestra separata"
   },
-  "options_audio_playback": {
-    "message": "Riproduzione dell&#39;audio"
-  },
-  "options_audio_playback_standalone": {
-    "message": "Usa una scheda separata"
-  },
-  "options_audio_playback_embedded": {
-    "message": "A pag"
-  },
   "options_hotkeys_link": {
     "message": "Modifica i tasti di scelta rapida"
   },
@@ -178,21 +169,6 @@
   },
   "player_tab_explanation": {
     "message": "Leggi ad alta voce utilizza questa scheda per la riproduzione audio. Questa scheda si chiuderà automaticamente dopo 5 minuti di inattività."
-  },
-  "player_hidethistab_link": {
-    "message": "Nascondi questa scheda"
-  },
-  "player_hidethistab_dialog_title": {
-    "message": "Nascondere questa scheda?"
-  },
-  "player_hidethistab_dialog_body": {
-    "message": "Se nascondi questa scheda, Leggi ad alta voce riprodurrà l&#39;audio all&#39;interno della pagina web corrente. Ciò significa che allontanarsi dalla pagina causerà l&#39;interruzione del discorso. (Questa impostazione può essere ripristinata dalla pagina delle opzioni dell&#39;estensione)"
-  },
-  "player_hidethistab_dialog_ok_button": {
-    "message": "Nascondere"
-  },
-  "player_hidethistab_dialog_cancel_button": {
-    "message": "Annulla"
   },
   "player_permission_dialog_title": {
     "message": "Autorizzazione richiesta"

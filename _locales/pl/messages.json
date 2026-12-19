@@ -155,15 +155,6 @@
   "options_highlighting_window": {
     "message": "Pokaż w osobnym oknie"
   },
-  "options_audio_playback": {
-    "message": "Odtwarzanie dźwięku"
-  },
-  "options_audio_playback_standalone": {
-    "message": "Użyj osobnej karty"
-  },
-  "options_audio_playback_embedded": {
-    "message": "Na stronie"
-  },
   "options_hotkeys_link": {
     "message": "Edytuj skróty klawiaturowe"
   },
@@ -178,21 +169,6 @@
   },
   "player_tab_explanation": {
     "message": "Spotlight Reader używa tej karty do odtwarzania dźwięku. Ta karta zostanie automatycznie zamknięta po 5 minutach braku aktywności."
-  },
-  "player_hidethistab_link": {
-    "message": "Ukryj tę kartę"
-  },
-  "player_hidethistab_dialog_title": {
-    "message": "Ukryć tę kartę?"
-  },
-  "player_hidethistab_dialog_body": {
-    "message": "Jeśli ukryjesz tę kartę, Spotlight Reader będzie odtwarzać dźwięk wewnątrz bieżącej strony internetowej. Oznacza to, że opuszczenie strony spowoduje zatrzymanie mowy.\n\n(To ustawienie można cofnąć na stronie opcji rozszerzenia)"
-  },
-  "player_hidethistab_dialog_ok_button": {
-    "message": "Ukryj"
-  },
-  "player_hidethistab_dialog_cancel_button": {
-    "message": "Anuluj"
   },
   "player_permission_dialog_title": {
     "message": "Wymagane uprawnienie"

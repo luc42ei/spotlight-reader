@@ -155,15 +155,6 @@
   "options_highlighting_window": {
     "message": "在單獨的窗口中顯示"
   },
-  "options_audio_playback": {
-    "message": "音頻播放"
-  },
-  "options_audio_playback_standalone": {
-    "message": "使用單獨的選項卡"
-  },
-  "options_audio_playback_embedded": {
-    "message": "在頁面中"
-  },
   "options_hotkeys_link": {
     "message": "編輯快捷鍵"
   },
@@ -178,21 +169,6 @@
   },
   "player_tab_explanation": {
     "message": "大聲朗讀使用此選項卡進行音頻播放。此選項卡將在 5 分鐘無活動後自動關閉。"
-  },
-  "player_hidethistab_link": {
-    "message": "隱藏此選項卡"
-  },
-  "player_hidethistab_dialog_title": {
-    "message": "隱藏此選項卡？"
-  },
-  "player_hidethistab_dialog_body": {
-    "message": "如果隱藏此選項卡，大聲朗讀將在當前網頁內播放音頻。這意味著離開頁面將導致語音停止。 （此設置可以從擴展選項頁面恢復）"
-  },
-  "player_hidethistab_dialog_ok_button": {
-    "message": "隱藏"
-  },
-  "player_hidethistab_dialog_cancel_button": {
-    "message": "取消"
   },
   "player_permission_dialog_title": {
     "message": "請求許可"

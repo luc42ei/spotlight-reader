@@ -155,15 +155,6 @@
   "options_highlighting_window": {
     "message": "In separatem Fenster anzeigen"
   },
-  "options_audio_playback": {
-    "message": "Audio-Wiedergabe"
-  },
-  "options_audio_playback_standalone": {
-    "message": "Separaten Tab verwenden"
-  },
-  "options_audio_playback_embedded": {
-    "message": "Auf der Seite"
-  },
   "options_hotkeys_link": {
     "message": "Tastenkürzel bearbeiten"
   },
@@ -178,21 +169,6 @@
   },
   "player_tab_explanation": {
     "message": "Spotlight Reader verwendet diesen Tab für die Audio-Wiedergabe. Dieser Tab wird nach 5 Minuten Inaktivität automatisch geschlossen."
-  },
-  "player_hidethistab_link": {
-    "message": "Diesen Tab ausblenden"
-  },
-  "player_hidethistab_dialog_title": {
-    "message": "Diesen Tab ausblenden?"
-  },
-  "player_hidethistab_dialog_body": {
-    "message": "Wenn Sie diesen Tab ausblenden, wird Spotlight Reader Audio innerhalb der aktuellen Webseite abspielen. Das bedeutet, dass das Verlassen der Seite die Sprachwiedergabe stoppt.\n\n(Diese Einstellung kann auf der Optionen-Seite der Erweiterung rückgängig gemacht werden)"
-  },
-  "player_hidethistab_dialog_ok_button": {
-    "message": "Ausblenden"
-  },
-  "player_hidethistab_dialog_cancel_button": {
-    "message": "Abbrechen"
   },
   "player_permission_dialog_title": {
     "message": "Berechtigung angefordert"

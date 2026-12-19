@@ -155,15 +155,6 @@
   "options_highlighting_window": {
     "message": "अलग विंडो में दिखाएं"
   },
-  "options_audio_playback": {
-    "message": "ऑडियो प्लेबैक"
-  },
-  "options_audio_playback_standalone": {
-    "message": "अलग टैब का उपयोग करें"
-  },
-  "options_audio_playback_embedded": {
-    "message": "पेज में"
-  },
   "options_hotkeys_link": {
     "message": "शॉर्टकट कुंजियां संपादित करें"
   },
@@ -178,21 +169,6 @@
   },
   "player_tab_explanation": {
     "message": "Spotlight Reader इस टैब का उपयोग ऑडियो प्लेबैक के लिए करता है। यह टैब 5 मिनट की निष्क्रियता के बाद स्वचालित रूप से बंद हो जाएगा।"
-  },
-  "player_hidethistab_link": {
-    "message": "इस टैब को छुपाएं"
-  },
-  "player_hidethistab_dialog_title": {
-    "message": "इस टैब को छुपाएं?"
-  },
-  "player_hidethistab_dialog_body": {
-    "message": "यदि आप इस टैब को छुपाते हैं, तो Spotlight Reader वर्तमान वेबपेज के अंदर ऑडियो चलाएगा। इसका मतलब है कि पेज से दूर जाने पर स्पीच रुक जाएगी।\n\n(इस सेटिंग को एक्सटेंशन विकल्प पेज से वापस किया जा सकता है)"
-  },
-  "player_hidethistab_dialog_ok_button": {
-    "message": "छुपाएं"
-  },
-  "player_hidethistab_dialog_cancel_button": {
-    "message": "रद्द करें"
   },
   "player_permission_dialog_title": {
     "message": "अनुमति का अनुरोध"

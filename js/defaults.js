@@ -223,7 +223,7 @@ const settingsChange$ = rxjs.fromEventPattern(
 
 function getSettings(names) {
   return new Promise(function(fulfill) {
-    brapi.storage.local.get(names || ["voiceName", "rate", "showHighlighting", "languages", "highlightFontSize", "highlightWindowSize", "useEmbeddedPlayer", "fixBtSilenceGap", "darkMode", "emphasizeItalics", "supertonicSteps", "supertonicParallel", "wordReplacements"], fulfill);
+    brapi.storage.local.get(names || ["voiceName", "rate", "showHighlighting", "languages", "highlightFontSize", "highlightWindowSize", "fixBtSilenceGap", "darkMode", "emphasizeItalics", "supertonicSteps", "supertonicParallel", "wordReplacements"], fulfill);
   });
 }
 
@@ -235,7 +235,7 @@ function updateSettings(items) {
 
 function clearSettings(names) {
   return new Promise(function(fulfill) {
-    brapi.storage.local.remove(names || ["voiceName", "rate", "showHighlighting", "languages", "highlightFontSize", "highlightWindowSize", "useEmbeddedPlayer", "fixBtSilenceGap", "darkMode", "emphasizeItalics", "supertonicSteps", "supertonicParallel"], fulfill);
+    brapi.storage.local.remove(names || ["voiceName", "rate", "showHighlighting", "languages", "highlightFontSize", "highlightWindowSize", "fixBtSilenceGap", "darkMode", "emphasizeItalics", "supertonicSteps", "supertonicParallel"], fulfill);
   });
 }
 
@@ -960,11 +960,6 @@ function playAudioHere(urlPromise, options, playbackState$) {
     ),
     rxjs.takeWhile(event => event.type != "end", true)
   )
-}
-
-function canUseEmbeddedPlayer() {
-  //Firefox: playing audio inside the tab requires initial page interaction
-  return false
 }
 
 function makeSilenceTrack() {

@@ -155,15 +155,6 @@
   "options_highlighting_window": {
     "message": "在单独的窗口中显示"
   },
-  "options_audio_playback": {
-    "message": "音频播放"
-  },
-  "options_audio_playback_standalone": {
-    "message": "使用单独的选项卡"
-  },
-  "options_audio_playback_embedded": {
-    "message": "在页面中"
-  },
   "options_hotkeys_link": {
     "message": "编辑快捷键"
   },
@@ -178,21 +169,6 @@
   },
   "player_tab_explanation": {
     "message": "大声朗读使用此选项卡进行音频播放。此选项卡将在 5 分钟无活动后自动关闭。"
-  },
-  "player_hidethistab_link": {
-    "message": "隐藏此选项卡"
-  },
-  "player_hidethistab_dialog_title": {
-    "message": "隐藏此选项卡？"
-  },
-  "player_hidethistab_dialog_body": {
-    "message": "如果隐藏此选项卡，大声朗读将在当前网页内播放音频。这意味着离开页面将导致语音停止。 （此设置可以从扩展选项页面恢复）"
-  },
-  "player_hidethistab_dialog_ok_button": {
-    "message": "隐藏"
-  },
-  "player_hidethistab_dialog_cancel_button": {
-    "message": "取消"
   },
   "player_permission_dialog_title": {
     "message": "请求许可"

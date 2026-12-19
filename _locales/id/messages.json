@@ -155,15 +155,6 @@
   "options_highlighting_window": {
     "message": "Tampilkan di jendela terpisah"
   },
-  "options_audio_playback": {
-    "message": "Pemutaran Audio"
-  },
-  "options_audio_playback_standalone": {
-    "message": "Gunakan tab terpisah"
-  },
-  "options_audio_playback_embedded": {
-    "message": "Di halaman"
-  },
   "options_hotkeys_link": {
     "message": "Edit tombol pintasan"
   },
@@ -178,21 +169,6 @@
   },
   "player_tab_explanation": {
     "message": "Spotlight Reader menggunakan tab ini untuk pemutaran audio. Tab ini akan ditutup secara otomatis setelah 5 menit tidak ada aktivitas."
-  },
-  "player_hidethistab_link": {
-    "message": "Sembunyikan tab ini"
-  },
-  "player_hidethistab_dialog_title": {
-    "message": "Sembunyikan tab ini?"
-  },
-  "player_hidethistab_dialog_body": {
-    "message": "Jika Anda menyembunyikan tab ini, Spotlight Reader akan memutar audio di dalam halaman web saat ini. Ini berarti meninggalkan halaman akan menyebabkan ucapan berhenti.\n\n(Pengaturan ini dapat dikembalikan dari halaman Opsi ekstensi)"
-  },
-  "player_hidethistab_dialog_ok_button": {
-    "message": "Sembunyikan"
-  },
-  "player_hidethistab_dialog_cancel_button": {
-    "message": "Batal"
   },
   "player_permission_dialog_title": {
     "message": "Izin Diminta"

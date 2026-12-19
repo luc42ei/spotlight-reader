@@ -155,15 +155,6 @@
   "options_highlighting_window": {
     "message": "Намоиш дар равзанаи алоҳида"
   },
-  "options_audio_playback": {
-    "message": "Пахши аудиоӣ"
-  },
-  "options_audio_playback_standalone": {
-    "message": "Истифодаи варақаи алоҳида"
-  },
-  "options_audio_playback_embedded": {
-    "message": "Дар ҳудуди саҳифа"
-  },
   "options_hotkeys_link": {
     "message": "Таҳрир кардани тугмаи миёнбур"
   },
@@ -178,21 +169,6 @@
   },
   "player_tab_explanation": {
     "message": "Барномаи «Баланд хонед» барои пахши аудиоӣ аз ин варақа истифода мебарад. Ҳангоми бефаъолиятӣ ин варақа пас аз 5 дақиқа ба таври худкор пӯшида мешавад."
-  },
-  "player_hidethistab_link": {
-    "message": "Пинҳон кардани ин варақа"
-  },
-  "player_hidethistab_dialog_title": {
-    "message": "Ин варақаро пинҳон мекунед?"
-  },
-  "player_hidethistab_dialog_body": {
-    "message": "Агар шумо ин варақаро пинҳон кунед, барномаи «Баланд хонед» аудиоро дар ҳудуди саҳифаи ҷорӣ пахш мекунад. Ин маънои онро дорад, ки агар шумо аз ин саҳифа ба саҳифаи дигар гузаред, хониши матн қатъ карда мешавад.\n\n(Ин танзим тавассути саҳифаи «Имконот» дар дохили васеъшавӣ бекор карда мешавад)"
-  },
-  "player_hidethistab_dialog_ok_button": {
-    "message": "Пинҳон кардан"
-  },
-  "player_hidethistab_dialog_cancel_button": {
-    "message": "Бекор кардан"
   },
   "player_permission_dialog_title": {
     "message": "Иҷозат лозим аст"

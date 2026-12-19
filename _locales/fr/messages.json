@@ -155,15 +155,6 @@
   "options_highlighting_window": {
     "message": "Afficher dans une fenêtre séparée"
   },
-  "options_audio_playback": {
-    "message": "Lecture audio"
-  },
-  "options_audio_playback_standalone": {
-    "message": "Utiliser un onglet séparé"
-  },
-  "options_audio_playback_embedded": {
-    "message": "Dans la page"
-  },
   "options_hotkeys_link": {
     "message": "Modifier les raccourcis clavier"
   },
@@ -178,21 +169,6 @@
   },
   "player_tab_explanation": {
     "message": "Spotlight Reader utilise cet onglet pour la lecture audio. Cet onglet se fermera automatiquement après 5 minutes d'inactivité."
-  },
-  "player_hidethistab_link": {
-    "message": "Masquer cet onglet"
-  },
-  "player_hidethistab_dialog_title": {
-    "message": "Masquer cet onglet ?"
-  },
-  "player_hidethistab_dialog_body": {
-    "message": "Si vous masquez cet onglet, Spotlight Reader lira l'audio dans la page web actuelle. Cela signifie que quitter la page arrêtera la lecture.\n\n(Ce paramètre peut être annulé depuis la page Options de l'extension)"
-  },
-  "player_hidethistab_dialog_ok_button": {
-    "message": "Masquer"
-  },
-  "player_hidethistab_dialog_cancel_button": {
-    "message": "Annuler"
   },
   "player_permission_dialog_title": {
     "message": "Permission demandée"

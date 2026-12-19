@@ -155,15 +155,6 @@
   "options_highlighting_window": {
     "message": "Показати в окремому вікні"
   },
-  "options_audio_playback": {
-    "message": "Відтворення аудіо"
-  },
-  "options_audio_playback_standalone": {
-    "message": "Використовувати окрему вкладку"
-  },
-  "options_audio_playback_embedded": {
-    "message": "На сторінці"
-  },
   "options_hotkeys_link": {
     "message": "Редагувати гарячі клавіші"
   },
@@ -178,21 +169,6 @@
   },
   "player_tab_explanation": {
     "message": "Spotlight Reader використовує цю вкладку для відтворення аудіо. Ця вкладка автоматично закриється через 5 хвилин бездіяльності."
-  },
-  "player_hidethistab_link": {
-    "message": "Сховати цю вкладку"
-  },
-  "player_hidethistab_dialog_title": {
-    "message": "Сховати цю вкладку?"
-  },
-  "player_hidethistab_dialog_body": {
-    "message": "Якщо ви сховаєте цю вкладку, Spotlight Reader відтворюватиме аудіо на поточній веб-сторінці. Це означає, що перехід зі сторінки зупинить мовлення.\n\n(Цей параметр можна скасувати на сторінці параметрів розширення)"
-  },
-  "player_hidethistab_dialog_ok_button": {
-    "message": "Сховати"
-  },
-  "player_hidethistab_dialog_cancel_button": {
-    "message": "Скасувати"
   },
   "player_permission_dialog_title": {
     "message": "Запит дозволу"

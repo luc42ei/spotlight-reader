@@ -155,15 +155,6 @@
   "options_highlighting_window": {
     "message": "Hiển thị trong cửa sổ riêng"
   },
-  "options_audio_playback": {
-    "message": "Phát thanh"
-  },
-  "options_audio_playback_standalone": {
-    "message": "Sử dụng tab riêng biệt"
-  },
-  "options_audio_playback_embedded": {
-    "message": "trong trang"
-  },
   "options_hotkeys_link": {
     "message": "Chỉnh sửa phím tắt"
   },
@@ -178,21 +169,6 @@
   },
   "player_tab_explanation": {
     "message": "Đọc to sử dụng tab này để phát lại âm thanh. Tab này sẽ tự động đóng sau 5 phút không hoạt động."
-  },
-  "player_hidethistab_link": {
-    "message": "Ẩn tab này"
-  },
-  "player_hidethistab_dialog_title": {
-    "message": "Ẩn tab này?"
-  },
-  "player_hidethistab_dialog_body": {
-    "message": "Nếu bạn ẩn tab này, Đọc to sẽ phát âm thanh bên trong trang web hiện tại. Điều này có nghĩa là điều hướng khỏi trang sẽ khiến bài phát biểu dừng lại. (Cài đặt này có thể được hoàn nguyên từ trang Tùy chọn tiện ích mở rộng)"
-  },
-  "player_hidethistab_dialog_ok_button": {
-    "message": "Ẩn tab"
-  },
-  "player_hidethistab_dialog_cancel_button": {
-    "message": "Hủy bỏ"
   },
   "player_permission_dialog_title": {
     "message": "Yêu cầu quyền"

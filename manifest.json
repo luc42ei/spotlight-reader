@@ -56,7 +56,7 @@
   },
   "web_accessible_resources": [
     {
-      "resources": [ "player.html", "sound/*", "img/*", "css/*", "js/supertonic-worker.js", "js/supertonic-idb.js", "lib/onnxruntime/*" ],
+      "resources": [ "sound/*", "img/*", "css/*", "js/supertonic-worker.js", "js/supertonic-idb.js", "lib/onnxruntime/*" ],
       "matches": [ "<all_urls>" ]
     }
   ],

@@ -2,13 +2,6 @@
 (function() {
   const queryString = getQueryString()
   const domReadyPromise = domReady()
-  const playerCheckIn$ = new rxjs.Subject()
-
-  registerMessageListener("options", {
-    playerCheckIn() {
-      playerCheckIn$.next()
-    }
-  })
 
 
   //i18n
@@ -251,25 +244,6 @@
       let val = String(showHighlighting != null ? showHighlighting : defaults.showHighlighting)
       if (val == "2" && !brapi.windows) val = "1"
       $("#show-highlighting button").removeClass("active").filter(`[data-value="${val}"]`).addClass("active")
-    })
-
-
-
-  //audioPlayback
-  Promise.all([brapi.storage.local.get(["useEmbeddedPlayer"]), domReadyPromise])
-    .then(([settings]) => {
-      $("#audio-playback")
-        .change(function() {
-          updateSettings({useEmbeddedPlayer: JSON.parse($(this).val())})
-          brapi.runtime.sendMessage({dest: "player", method: "close"})
-            .catch(err => "OK")
-        })
-      $(".audio-playback-visible").toggle(settings.useEmbeddedPlayer ? true : false)
-    })
-
-  rxjs.combineLatest([observeSetting("useEmbeddedPlayer"), domReadyPromise])
-    .subscribe(([useEmbeddedPlayer]) => {
-      $("#audio-playback").val(useEmbeddedPlayer ? "true" : "false")
     })
 
 
@@ -604,23 +578,6 @@
           case "#connect-phone":
             location.href = "connect-phone.html"
             break
-        }
-      })
-    }
-    else if (config.browserId == "opera" && /locked fullscreen/.test(err.message)) {
-      $("#status").html("Click <a href='#open-player-tab'>here</a> to start read aloud.").parent().show()
-      $("#status a").click(async function() {
-        try {
-          playerCheckIn$.pipe(rxjs.take(1)).subscribe(() => $("#test-voice").click())
-          const tab = await brapi.tabs.create({
-            url: "player.html?opener=options&autoclose=long",
-            index: 0,
-            active: false,
-          })
-          brapi.tabs.update(tab.id, {pinned: true})
-            .catch(console.error)
-        } catch (err) {
-          handleError(err)
         }
       })
     }

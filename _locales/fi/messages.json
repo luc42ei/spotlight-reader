@@ -155,15 +155,6 @@
   "options_highlighting_window": {
     "message": "Näytä erillisessä ikkunassa"
   },
-  "options_audio_playback": {
-    "message": "Äänen toisto"
-  },
-  "options_audio_playback_standalone": {
-    "message": "Käytä erillistä välilehteä"
-  },
-  "options_audio_playback_embedded": {
-    "message": "Sivulla"
-  },
   "options_hotkeys_link": {
     "message": "Muokkaa pikanäppäimiä"
   },
@@ -178,21 +169,6 @@
   },
   "player_tab_explanation": {
     "message": "Spotlight Reader käyttää tätä välilehteä äänen toistoon. Tämä välilehti sulkeutuu automaattisesti 5 minuutin käyttämättömyyden jälkeen."
-  },
-  "player_hidethistab_link": {
-    "message": "Piilota tämä välilehti"
-  },
-  "player_hidethistab_dialog_title": {
-    "message": "Piilota tämä välilehti?"
-  },
-  "player_hidethistab_dialog_body": {
-    "message": "Jos piilotat tämän välilehden, Spotlight Reader toistaa äänen nykyisen verkkosivun sisällä. Tämä tarkoittaa, että sivulta poistuminen pysäyttää puheen.\n\n(Tämä asetus voidaan kumota laajennuksen asetussivulta)"
-  },
-  "player_hidethistab_dialog_ok_button": {
-    "message": "Piilota"
-  },
-  "player_hidethistab_dialog_cancel_button": {
-    "message": "Peruuta"
   },
   "player_permission_dialog_title": {
     "message": "Lupa pyydetty"
