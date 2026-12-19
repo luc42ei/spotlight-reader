@@ -255,7 +255,7 @@ Protokoll K5 (nach Release, Lucas): Hervorhebung „In der Seite“ → auf Webs
 | K4 Desktop normales Vorlesen | Player antwortet, 1 Tab | unverändert |
 | K4b eingebettet + Piper-Popout | `playText` wirft (s. u.), Popout löst auf, 1 Tab | unverändert |
 | Doppelstart (2× `injectPlayer` parallel) | 2 Tabs, B ok | 2 Tabs, B ok (§7-Grenze: beide laden gleichzeitig) |
-| K5 Fenix Ende-zu-Ende | 2 SR-Tabs, alter bleibt | offen (nach Release, §9) |
+| K5 Fenix Ende-zu-Ende (3.6.0 von AMO, Lucas 2026-12-19) | 2 SR-Tabs, alter bleibt | 2 SR-Tabs bis zum Antippen, alter verschwindet beim Antippen sofort ✓ |
 
 | Syntax/Build/Lint | Verhalten | Silent-Failure | Review |
 | --- | --- | --- | --- |
@@ -273,7 +273,7 @@ Behobene Review-Befunde: R1 Opera-Opener; R2 Doppelstart (entschärft). Nicht be
 - R1 „Check-in des Alt-Tabs löst fremdes `injectPlayer` aus“: setzt einen antwortenden Player voraus, während `injectPlayer` wartet – widerspricht dessen Vorbedingung.
 - R2 „Piper-Popout: Frame antwortet noch, neuer Tab schließt sich“: gemessen (headless und mit Fenster, auch master) empfängt der eingebettete Player in Firefox keine Nachrichten → POPOUT-Zweig in Firefox unerreichbar.
 
-Randbefund (nicht gefixt): eingebetteter Player (`useEmbeddedPlayer`) empfängt in Firefox 153 keine `runtime`-Nachrichten – Check-in klappt, `sendToPlayer` scheitert mit „Receiving end does not exist“; vorbestehend.
+Randbefund (nicht gefixt): eingebetteter Player (`useEmbeddedPlayer`) empfängt in Firefox 153 keine `runtime`-Nachrichten – Check-in klappt, `sendToPlayer` scheitert mit „Receiving end does not exist“; vorbestehend. Für Nutzer nicht erreichbar: `canUseEmbeddedPlayer()` liefert in Firefox `false`, Link „Diesen Tab ausblenden“ und Optionsauswahl bleiben verborgen.
 
 ---
 
