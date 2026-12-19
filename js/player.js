@@ -141,14 +141,52 @@ var messageHandlers = {
   },
 }
 
-registerMessageListener("player", messageHandlers)
+//A player tab restored by the browser (Firefox for Android loads it only when tapped,
+//until then it is invisible to tabs.query) must not run as a second player (#25).
+startPlayer()
 
-if (queryString.has("opener")) {
-  brapi.runtime.sendMessage({dest: queryString.get("opener"), method: "playerCheckIn"})
-    .catch(console.error)
-} else {
-  bgPageInvoke("playerCheckIn")
-    .catch(console.error)
+async function startPlayer() {
+  if (await isOtherPlayerRunning()) {
+    console.info("Another player is already running, closing this player tab (#25)")
+    //check in anyway, so a pending injectPlayer() doesn't hang
+    checkIn()
+    try {
+      const thisTab = await brapi.tabs.getCurrent()
+      await brapi.tabs.remove(thisTab.id)
+    }
+    catch (err) {
+      console.error("Cannot close duplicate player tab", err)
+      registerMessageListener("player", messageHandlers)
+    }
+  }
+  else {
+    registerMessageListener("player", messageHandlers)
+    checkIn()
+  }
+}
+
+async function isOtherPlayerRunning() {
+  //opener tabs (Opera locked-fullscreen fallback) replace a player that cannot play
+  if (isEmbedded || queryString.has("opener")) return false
+  //peek: don't clear the other player's pending playbackError;
+  //no receiver ("Could not establish connection") or no answer both mean no other player
+  const result = await brapi.runtime.sendMessage({dest: "player", method: "getPlaybackState", args: [{peek: true}]})
+    .catch(err => {
+      if (!/^Could not establish/.test(err.message)) console.warn("Player check failed", err)
+      return null
+    })
+  if (result && result.error) console.warn("Player check failed", result.error)
+  return !!(result && result.state)
+}
+
+function checkIn() {
+  if (queryString.has("opener")) {
+    brapi.runtime.sendMessage({dest: queryString.get("opener"), method: "playerCheckIn"})
+      .catch(console.error)
+  } else {
+    bgPageInvoke("playerCheckIn")
+      .catch(console.error)
+  }
 }
 
 document.addEventListener("DOMContentLoaded", initialize)

@@ -594,6 +594,15 @@ function createPlayerFrame() {
 }
 
 async function createPlayerTab() {
+  //only called when no player answered stop(): a loaded player tab still around is
+  //discarded or unresponsive, close it instead of piling up a second one (#25, upstream #545).
+  //Loading tabs may be a concurrent injectPlayer's new tab; a duplicate closes itself (player.js)
+  try {
+    const staleTabs = await brapi.tabs.query({url: brapi.runtime.getURL("player.html*")})
+      .then(tabs => tabs.filter(t => t.status != "loading"))
+    if (staleTabs.length) await brapi.tabs.remove(staleTabs.map(t => t.id))
+  }
+  catch (err) { console.warn(err) }
   const tab = await brapi.tabs.create({
     url: brapi.runtime.getURL("player.html?autoclose"),
     index: 0,

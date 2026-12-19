@@ -1,7 +1,7 @@
 # Issue #25 – Android: stale player tab after restart leads to a second player tab
 
 **Issue:** luc42ei/spotlight-reader#25 · **Upstream:** ken107/read-aloud#545 (gemerged, nur Chromium geprüft) · **Erstellt:** 2026-12-19
-**Status:** Go · **Branch:** `fix/25-stale-player-tab`
+**Status:** umgesetzt · **Branch:** `fix/25-stale-player-tab`
 **Umsetzung mit:** Opus – Messaging über mehrere Kontexte (Background ↔ Player-Tab ↔ iframe-Player), Fenix-Gerätetest mit Deutung
 
 # Teil A: Spec (Was/Warum)
@@ -90,9 +90,9 @@ Harness: `tools/rdp-eval/rdp_eval.js` (Anhang A, neu) + `web-ext run` headless (
 | --- | --- | --- | --- |
 | K1 Desktop: Player-Tabs nach discard + `injectPlayer()` | Anhang B, Schritte 1–4 | 2 | 1 (neuer, nicht discarded) |
 | K2 Desktop: Player-Tabs, wenn ein 2. `player.html?autoclose` bei laufendem Player lädt | Anhang B, Schritt 5 | 2 (beide offen) | 1 (2. schließt sich ≤ 2 s) |
-| K3 Fenix: wie K2, Testbuild per `web-ext run -t firefox-android` | Anhang B auf Fenix | nicht gemessen (in Schritt 0) | 1 |
+| K3 Fenix: wie K2, Testbuild per `web-ext run -t firefox-android` | Anhang B auf Fenix | 2 | 1 |
 | K4 Desktop: normales Vorlesen | `playText("Hallo Welt. Zweiter Satz.")` per RDP, dann `getPlaybackState()` | Player antwortet | unverändert, genau 1 Player-Tab |
-| K4b Desktop: eingebetteter Player + Piper-Popout | `updateSettings({useEmbeddedPlayer:true})`, Webseite als aktiver Tab, `playText(…)` → `Q` leer, Player antwortet; danach `managePiperVoices()` → Promise löst auf, `Q` = 1 Tab; Einstellung zurücksetzen | in Schritt 0 messen | unverändert |
+| K4b Desktop: eingebetteter Player + Piper-Popout | `updateSettings({useEmbeddedPlayer:true})`, Webseite als aktiver Tab, `playText(…)` → `Q` leer, Player antwortet; danach `managePiperVoices()` → Promise löst auf, `Q` = 1 Tab; Einstellung zurücksetzen | eingebettet: `playText` wirft „Receiving end does not exist“ (headless, vorbestehend); Piper-Popout löst auf, `Q` = 1 Tab | unverändert |
 | K5 Fenix Ende-zu-Ende (Recents-Protokoll, §9) | Lucas nach Release | Tab-Übersicht 2 SR-Tabs; alter Tab nach Antippen bleibt | alter Tab schließt sich beim Antippen |
 
 ## Entschieden vom Agenten
@@ -142,11 +142,11 @@ Protokoll K5 (nach Release, Lucas): Hervorhebung „In der Seite“ → auf Webs
 
 ## 10. Definition of Done
 
-- [ ] K1 = 1, K2 = 1, K3 = 1, K4/K4b unverändert
-- [ ] Vorher/Nachher-Zahlen im Umsetzungsbericht
-- [ ] Desktop-Firefox: normales Vorlesen, Pause/Weiter, Stop, autoclose unverändert
-- [ ] keine neue Permission (`manifest.json` unverändert)
-- [ ] Review ohne offene Blocker/High
+- [x] K1 = 1, K2 = 1, K3 = 1, K4/K4b unverändert
+- [x] Vorher/Nachher-Zahlen im Umsetzungsbericht
+- [x] Desktop-Firefox: normales Vorlesen, Pause/Weiter, Stop, autoclose unverändert
+- [x] keine neue Permission (`manifest.json` unverändert)
+- [x] Review ohne offene Blocker/High
 
 # Teil B: Plan (Wie)
 
@@ -180,14 +180,14 @@ Protokoll K5 (nach Release, Lucas): Hervorhebung „In der Seite“ → auf Webs
 
 ### Schritt 0: Harness anlegen, Baseline messen
 
-- [ ] erledigt
+- [x] erledigt
 - **Umsetzen:** Anhang A als `tools/rdp-eval/rdp_eval.js` anlegen (plus 5-zeilige `README.md` mit Aufruf Desktop/Fenix). Anhang B auf unverändertem Stand ausführen (Desktop), Werte mit §4 vergleichen; K4/K4b messen. K3: Fenix-Testbuild per `npx --yes web-ext@10.8.0 run -s . -t firefox-android --android-device <id> --firefox-apk org.mozilla.firefox` installieren (überlagert die AMO-Version mit gleicher gecko-ID vermutlich temporär; falls nicht, AMO-Version vorher in Fenix deaktivieren), `adb forward tcp:6123 localabstract:org.mozilla.firefox/firefox-debugger-socket`, Anhang B Schritte 1 und 5 mit Port 6123.
 - **Falle:** Background-Event-Page kann schlafen → Harness meldet „no target“. Desktop: direkt nach Start messen; Fenix: Popup des Add-ons öffnen lassen (weckt Background) oder `TARGET=player.html` nutzen, solange ein Player-Tab offen ist. **Kein** `RELOAD=1`, solange Player-Tabs gemessen werden (Reload schließt Extension-Tabs).
 - **Prüfen:** K1 = 2, K2 = 2, K3 notiert in §4
 
 ### Schritt 1: `js/events.js` – `createPlayerTab()` räumt sichtbare Alt-Tabs ab
 
-- [ ] erledigt
+- [x] erledigt
 - **Aktion:** UPDATE · **Datei:** `js/events.js` · **Zeilen:** 596-604
 - **Umsetzen:** Am Anfang von `createPlayerTab()`: `tabs.query({url: brapi.runtime.getURL("player.html*")})`, IDs per `tabs.remove` schließen; beides in `try { … } catch (err) { console.warn(err) }`, damit ein Fehler das Öffnen des neuen Tabs nicht verhindert. Kurzer Kommentar: läuft nur, wenn kein Player auf `stop` antwortete → vorhandene Tabs sind verworfen/unresponsiv (#25, upstream #545). Leere Trefferliste → kein `remove`-Aufruf.
 - **Muster:** `js/events.js:600-601`
@@ -196,7 +196,7 @@ Protokoll K5 (nach Release, Lucas): Hervorhebung „In der Seite“ → auf Webs
 
 ### Schritt 2: `js/player.js` – Selbstschließen, wenn schon ein Player läuft
 
-- [ ] erledigt
+- [x] erledigt
 - **Aktion:** UPDATE · **Datei:** `js/player.js` · **Zeilen:** 144-151
 - **Umsetzen:** Registrierung + Check-in hinter eine Prüfung legen:
   - Prüfung nur für Tabs: `isEmbedded` → sofort „kein anderer Player“.
@@ -211,7 +211,7 @@ Protokoll K5 (nach Release, Lucas): Hervorhebung „In der Seite“ → auf Webs
 
 ### Schritt 3: Abnahme
 
-- [ ] erledigt
+- [x] erledigt
 - **Umsetzen:** Anhang B komplett auf Desktop (K1, K2, K4, K4b) und Schritte 1+5 auf Fenix-Testbuild (K3). Desktop-Smoke mit echtem Firefox (Lucas oder `web-ext run` mit Fenster): Seite vorlesen, Pause/Weiter, Stop, erneut vorlesen → genau 1 Player-Tab (`Q`). Werte in Umsetzungsbericht.
 - **Prüfen:** §10 erfüllt
 
@@ -237,20 +237,43 @@ Protokoll K5 (nach Release, Lucas): Hervorhebung „In der Seite“ → auf Webs
 
 ## Umsetzungsbericht
 
-Nach der Umsetzung ausfüllen. **Datum:** …
+**Datum:** 2026-12-19
 
 | Aspekt | Plan | Tatsächlich | Grund |
 | --- | --- | --- | --- |
+| `createPlayerTab` | alle Treffer schließen | nur Tabs mit `status != "loading"` | Review R2: zwei schnelle Starts hätten den frisch erzeugten Tab des ersten geschlossen; Alt-Tabs sind gemessen `complete`, ein ladender Doppel-Tab schließt sich über Teil 2 selbst |
+| `isOtherPlayerRunning` | nur `isEmbedded` überspringt | auch `?opener=` überspringt | Review R1: Opera-Fallback (locked fullscreen) öffnet bewusst einen Ersatz-Player, während der alte noch antwortet |
+| Fehler der Prüfung | `.catch` → kein Player | unerwartete Fehler und `{error}`-Antworten per `console.warn` geloggt | Silent-Failure-Check |
+| K4b | Desktop headless | Host-Permission fürs Testprofil per privilegiertem RDP (`ExtensionPermissions.add`, Scratch-Skript) | file:// und `permissions.request` ohne Nutzergeste gesperrt |
+| Desktop-Smoke | Lucas oder `web-ext run` | Lucas, Fenster-Firefox mit Testbuild | headless keine lokale Stimme |
 
 | KPI | Vorher | Nachher |
 | --- | --- | --- |
+| K1 Desktop discard + `injectPlayer` | 2 Tabs | 1 |
+| K2 Desktop 2. Player-Tab bei laufendem Player | 2 | 1 |
+| K3 Fenix 162 (Testbuild) wie K2 | 2 | 1 |
+| K4 Desktop normales Vorlesen | Player antwortet, 1 Tab | unverändert |
+| K4b eingebettet + Piper-Popout | `playText` wirft (s. u.), Popout löst auf, 1 Tab | unverändert |
+| Doppelstart (2× `injectPlayer` parallel) | 2 Tabs, B ok | 2 Tabs, B ok (§7-Grenze: beide laden gleichzeitig) |
+| K5 Fenix Ende-zu-Ende | 2 SR-Tabs, alter bleibt | offen (nach Release, §9) |
 
 | Syntax/Build/Lint | Verhalten | Silent-Failure | Review |
 | --- | --- | --- | --- |
+| ✓ / ✓ / 0 Fehler, 12 Warnungen (= master) | K1–K4b ✓, Smoke Lucas ✓ | 1 Befund übernommen (Logging) | 2 Runden (R1: 1 von 3 übernommen, R2: 1 von 2 entschärft) |
 
-Entschieden vom Agenten (Umsetzung): „keine“ oder Tabelle (Entscheidung · Verworfen · Warum · Prinzip).
+Entschieden vom Agenten (Umsetzung):
 
-Behobene Review-Befunde, nicht behobene mit Grund:
+| Entscheidung | Verworfen | Warum | Prinzip |
+| --- | --- | --- | --- |
+| Ladende Player-Tabs nicht aufräumen | alle Treffer schließen | schützt parallelen Start; Ziel-Fälle (verworfen/hängend) sind `complete` | 3 |
+| Opener-Tabs ohne Prüfung | Prüfung für alle Tabs | Opera-Fallback bliebe sonst wirkungslos | 3 |
+
+Behobene Review-Befunde: R1 Opera-Opener; R2 Doppelstart (entschärft). Nicht behoben:
+- R1 „Timeout für die Prüfung“: `injectPlayer` läuft nur, wenn `stop()` keine Antwort bekam; ein eingefrorener Player ließe bereits `stop()` hängen.
+- R1 „Check-in des Alt-Tabs löst fremdes `injectPlayer` aus“: setzt einen antwortenden Player voraus, während `injectPlayer` wartet – widerspricht dessen Vorbedingung.
+- R2 „Piper-Popout: Frame antwortet noch, neuer Tab schließt sich“: gemessen (headless und mit Fenster, auch master) empfängt der eingebettete Player in Firefox keine Nachrichten → POPOUT-Zweig in Firefox unerreichbar.
+
+Randbefund (nicht gefixt): eingebetteter Player (`useEmbeddedPlayer`) empfängt in Firefox 153 keine `runtime`-Nachrichten – Check-in klappt, `sendToPlayer` scheitert mit „Receiving end does not exist“; vorbestehend.
 
 ---
 
